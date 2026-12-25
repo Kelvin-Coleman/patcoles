@@ -2,6 +2,7 @@
 
 import { createAuthClient } from "@neon/auth/next";
 
-export const authClient = createAuthClient(
-  "https://ep-weathered-tree-bh9j4qkl.neonauth.c-10.eu-central-1.aws.neon.tech/neondb/auth"
-);
+// The Next.js adapter proxies requests through /api/auth and reads the
+// server-side NEON_AUTH_BASE_URL configuration. It must be initialized
+// without passing the raw Neon Auth URL.
+export const authClient = createAuthClient();
