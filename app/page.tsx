@@ -11,7 +11,7 @@ const productPhotos: Record<string,{src:string;credit:string;license:string;sour
 "Pito":{src:"https://upload.wikimedia.org/wikipedia/commons/0/04/Pito_in_served_in_calabash_2.jpg",credit:"Mwintirew",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Pito_in_served_in_calabash_2.jpg"},
 "Palm Wine (Nsa Fufuo)":{src:"https://upload.wikimedia.org/wikipedia/commons/d/d9/Palm_Wine_drink.jpg",credit:"Esthee2010",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Palm_Wine_drink.jpg"},
 "Asaana":{src:"https://upload.wikimedia.org/wikipedia/commons/e/e5/Local_Pot_from_which_a_local_drink_%28Asaana%29_is_served_in_Accra%2C_Ghana.jpg",credit:"Uprising Man",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Local_Pot_from_which_a_local_drink_(Asaana)_is_served_in_Accra,_Ghana.jpg"},
-"Sobolo (Bissap)":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/A_bottle_of_Sobolo.png",credit:"Umuhiera",license:"CC0 1.0",source:"https://commons.wikimedia.org/wiki/File:A_bottle_of_Sobolo.png"},
+"Sobolo (Bissap)":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Sobolo.jpg",credit:"Noahalorwu",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Sobolo.jpg"},
 "Solom":{src:"https://onlinelibrary.wiley.com/cms/asset/772b8d82-9654-4f96-9c97-ed90a0d73751/fsn32045-fig-0002-m.jpg",credit:"Kortei et al. (2021)",license:"CC BY 4.0",source:"https://doi.org/10.1002/fsn3.2045"},
 "Plantain chips":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Plantain_Chips_Ghana.jpg",credit:"Afimaame",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Plantain_Chips_Ghana.jpg"},
 "Peppered gizzards":{src:"https://upload.wikimedia.org/wikipedia/commons/3/36/Chicken_Gizzard.jpg",credit:"secretlondon123",license:"CC BY-SA 2.0",source:"https://commons.wikimedia.org/wiki/File:Chicken_Gizzard.jpg"},
@@ -42,8 +42,8 @@ export default function Home() {
   });
   const change = (name:string, qty:number) => setCart(old => qty < 1 ? old.filter(x=>x.name!==name) : old.map(x=>x.name===name?{...x,qty}:x));
   const message = useMemo(() => {
-    const lines = cart.map(x => `• ${x.name} — quantity: ${x.qty}`).join("\\n");
-    return `Hello Pat Cole's! I'd like to make an order.\\n\\n${lines || "Please help me with your menu."}\\n\\nOrder type: ${delivery}\\nAdditional details: ${note || "None"}\\n\\nPlease confirm availability, sizes and prices. Thank you.`;
+    const lines = cart.map(x => `• ${x.name} — quantity: ${x.qty}`).join("\n");
+    return `Hello Pat Cole's! I'd like to make an order.\n\n${lines || "Please help me with your menu."}\n\nOrder type: ${delivery}\nAdditional details: ${note || "None"}\n\nPlease confirm availability, sizes and prices. Thank you.`;
   }, [cart,delivery,note]);
   const items = activeTab === "Drinks" ? drinks : snacks;
 
@@ -67,9 +67,9 @@ export default function Home() {
         <div className="hero-note"><span className="note-icon"><Sparkles size={16}/></span><span><b>Freshly prepared</b><small>Traditional favourites, made by us.</small></span></div>
       </div>
       <div className="hero-photo-grid" aria-label="Photographs of Ghanaian local drinks">
-        <img src={productPhotos["Lamugin"].src} alt="Ghanaian lamugin drink" fetchPriority="high"/>
+        <img src={productPhotos["Sobolo (Bissap)"].src} alt="Deep-red Ghanaian sobolo drink" fetchPriority="high"/>
         <img src={productPhotos["Pito"].src} alt="Pito served in a traditional calabash"/>
-        <img src={productPhotos["Sobolo (Bissap)"].src} alt="Ghanaian sobolo drink"/>
+        <img src={productPhotos["Lamugin"].src} alt="Ghanaian lamugin drink"/>
         <span>LOCAL GOODNESS<br/><small>FRESH • LOCAL • AUTHENTIC</small></span>
       </div>
     </section>
