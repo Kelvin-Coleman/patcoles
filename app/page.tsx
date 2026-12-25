@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Clock3, MapPin, Menu, MessageCircle, Phone, ShoppingBag, Sparkles, X } from "lucide-react";
 
 const drinks = ["Lamugin", "Pito", "Palm Wine (Nsa Fufuo)", "Asaana", "Sobolo (Bissap)", "Solom"];
-const snacks = ["Plantain chips", "Atadwe", "Adaakwa", "Adunle", "Chips", "Other snacks"];
+const snacks = ["Plantain chips", "Adaakwa", "Adunle", "Chips", "Other snacks"];
 const phone = "233555132497";
 const productPhotos: Record<string,{src:string;credit:string;license:string;source:string}> = {
 "Lamugin":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Lamugin.jpg",credit:"Kwameghana",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Lamugin.jpg"},
@@ -14,7 +14,7 @@ const productPhotos: Record<string,{src:string;credit:string;license:string;sour
 "Sobolo (Bissap)":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/A_bottle_of_Sobolo.png",credit:"Umuhiera",license:"CC0 1.0",source:"https://commons.wikimedia.org/wiki/File:A_bottle_of_Sobolo.png"},
 "Solom":{src:"https://onlinelibrary.wiley.com/cms/asset/772b8d82-9654-4f96-9c97-ed90a0d73751/fsn32045-fig-0002-m.jpg",credit:"Kortei et al. (2021)",license:"CC BY 4.0",source:"https://doi.org/10.1002/fsn3.2045"},
 "Plantain chips":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Plantain_Chips_Ghana.jpg",credit:"Afimaame",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Plantain_Chips_Ghana.jpg"},
-"Atadwe":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ghana_Tiger_nuts_seller.jpg",credit:"Danieljatuat",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Ghana_Tiger_nuts_seller.jpg"},
+
 "Adaakwa":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Zowey.jpg",credit:"Jwale2",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Zowey.jpg"},
 "Adunle":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Nigerian_snack.jpg",credit:"1qfoodplatter",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Nigerian_snack.jpg"},
 "Chips":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Pastries_%28chips%29.jpg",credit:"KISUMAR123",license:"CC0 1.0",source:"https://commons.wikimedia.org/wiki/File:Pastries_(chips).jpg"}
@@ -76,7 +76,7 @@ export default function Home() {
 
     <section className="menu-section section" id="menu">
       <div className="section-head"><div><div className="eyebrow">GOOD THINGS, THE LOCAL WAY</div><h2>Explore our <em>menu.</em></h2><p>Find your favourites. Ask us about available sizes and prices.</p></div><a className="under-link" href="#order">Make an order <ArrowRight size={16}/></a></div>
-      <div className="tabs"><button className={activeTab==="Drinks"?"selected":""} onClick={()=>setActiveTab("Drinks")}>Traditional drinks <span>06</span></button><button className={activeTab==="Snacks"?"selected":""} onClick={()=>setActiveTab("Snacks")}>Snacks & bites <span>06</span></button></div>
+      <div className="tabs"><button className={activeTab==="Drinks"?"selected":""} onClick={()=>setActiveTab("Drinks")}>Traditional drinks <span>06</span></button><button className={activeTab==="Snacks"?"selected":""} onClick={()=>setActiveTab("Snacks")}>Snacks & bites <span>05</span></button></div>
       <div className="product-grid">{items.map((item,i)=>{const photo=productPhotos[item];return <article className="product" key={item}><div className="product-photo">{photo?<img src={photo.src} alt={item+" — reference photograph"} loading="lazy"/>:<div className="photo-pending"><span>PHOTO</span><b>{item}</b><small>Verified photo coming soon</small></div>}<span className="product-number">0{i+1}</span><span className="product-category">{activeTab==="Drinks"?"LOCAL DRINK":"LOCAL SNACK"}</span></div><div className="product-info"><div><h3>{item}</h3><p>Freshly prepared • Price on request</p></div><button className="add-btn" onClick={()=>add(item)} aria-label={"Add "+item+" to order"}>+</button></div></article>})}</div>
       <div className="photo-credits"><b>PHOTO CREDITS & SOURCES</b><p>These are real photographs shared by contributors. They show examples of traditional product types, not Pat Cole’s own prepared batches. Photos are used subject to the licences on their source pages.</p>{Object.entries(productPhotos).map(([name,photo])=><a key={name} href={photo.source} target="_blank" rel="noreferrer">{name} — {photo.credit} ({photo.license})</a>)}<p>Adunle reference photo: Nigerian Kokoro by 1qfoodplatter, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. Used unchanged; product label identifies the snack served by Pat Cole’s.</p></div>
     </section>
