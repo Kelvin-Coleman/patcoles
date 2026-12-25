@@ -1,9 +1,9 @@
 import { auth } from "@/lib/auth/server";
 
 export default auth.middleware({
-  loginUrl: "/admin/login",
+  loginUrl: "/owner-login",
 });
 
 export const config = {
-  matcher: ["/admin/((?!login).*)"],
+  matcher: ["/admin/:path*"],
 };
