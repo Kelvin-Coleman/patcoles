@@ -13,7 +13,8 @@ const productPhotos: Record<string,{src:string;credit:string;license:string;sour
 "Asaana":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Asaana.jpg",credit:"Xibitgh",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Asaana.jpg"},
 "Sobolo (Bissap)":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/A_bottle_of_Sobolo.png",credit:"Umuhiera",license:"CC0 1.0",source:"https://commons.wikimedia.org/wiki/File:A_bottle_of_Sobolo.png"},
 "Plantain chips":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Plantain_Chips_Ghana.jpg",credit:"Afimaame",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Plantain_Chips_Ghana.jpg"},
-"Atadwe":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Dried_tiger_nuts.jpg",credit:"Achiri Bitamsimli",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Dried_tiger_nuts.jpg"},
+"Atadwe":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ghana_Tiger_nuts_seller.jpg",credit:"Danieljatuat",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Ghana_Tiger_nuts_seller.jpg"},
+"Adaakwa":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Zowey.jpg",credit:"Jwale2",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Zowey.jpg"},
 "Chips":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Pastries_%28chips%29.jpg",credit:"KISUMAR123",license:"CC0 1.0",source:"https://commons.wikimedia.org/wiki/File:Pastries_(chips).jpg"}
 };
 
