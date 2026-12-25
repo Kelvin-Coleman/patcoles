@@ -57,7 +57,27 @@ export default function AdminPage(){
  )}
 
  {tab==="Inventory"&&<>{heading("Inventory","Current stock balances and reorder levels.")}{inventory.length?<div className="pc-products">{inventory.map(i=><article key={i.id}><i>▦</i><span><b>{i.name}</b><small>Reorder at {i.reorder_level} {i.unit}</small></span><em>{i.quantity_on_hand} {i.unit}</em></article>)}</div>:<Empty icon={Boxes} title="No inventory items yet" text="Add ingredient, bottle, gallon and packaging records once the owner confirms the units and starting quantities."/>}</>}
- {tab==="Customers"&&<>{heading("Customer book","Contacts captured from saved orders.")}<div className="pc-card">{Array.from(new Map(orders.filter(o=>o.customer_phone||o.customer_name).map(o=>[o.customer_phone||o.customer_name,o])).values()).map((c:any)=><div className="pc-expense"><b>{c.customer_name||"Customer"}</b><small>{c.customer_phone||"No phone"} · Order #{c.order_number}</small></div>)}{!orders.length&&<Empty icon={Users} title="No customer records yet" text="Customer details will appear here as website orders are recorded."/></div></>}
+ {tab==="Customers"&&(
+  <>
+   {heading("Customer book","Contacts captured from saved orders.")}
+   <div className="pc-card">
+    {orders.some(o=>o.customer_phone||o.customer_name) ? (
+     Array.from(new Map(
+      orders.filter(o=>o.customer_phone||o.customer_name)
+       .map(o=>[o.customer_phone||o.customer_name,o])
+     ).values()).map((customer:any)=>(
+      <div className="pc-expense" key={customer.customer_phone||customer.customer_name}>
+       <b>{customer.customer_name||"Customer"}</b>
+       <small>{customer.customer_phone||"No phone"} · Order #{customer.order_number}</small>
+      </div>
+     ))
+    ) : (
+     <Empty icon={Users} title="No customer records yet" text="Customer details will appear here as website orders are recorded." />
+    )}
+   </div>
+  </>
+ )}
+
  {tab==="Events"&&<>{heading("Catering & events","Event enquiries and bookings saved in the database.")}{events.length?<div className="pc-card">{events.map(e=><div className="pc-expense"><b>{e.occasion}</b><small>{e.contact_name||"Contact pending"} · {e.contact_phone||"No phone"} · {date(e.event_date)} · {e.status}</small></div>)}</div>:<Empty icon={CalendarDays} title="No event enquiries yet" text="Catering enquiries will appear here when customers submit them."/>}</>}
  {tab==="Reports"&&<>{heading("Reports","A simple view of recorded money movement.")}<div className="pc-metrics three">{[["Paid sales",money(orders.filter(o=>o.payment_status==="paid").reduce((s,o)=>s+Number(o.total_amount),0))],["Recorded expenses",money(expenses.reduce((s,e)=>s+Number(e.amount),0))],["Outstanding order balances",money(orders.reduce((s,o)=>s+Math.max(0,Number(o.total_amount)-Number(o.amount_paid)),0))]].map(x=><article><small>{x[0]}</small><strong>{x[1]}</strong><span>Based on saved records</span></article>)}</div><p className="pc-hint">Sales shown here count paid order amounts only; pending and unpaid orders are not treated as received money.</p></>}
  {tab==="Settings"&&<>{heading("Business settings","Business information used across the storefront.")}<div className="pc-card pc-settings">{[["Business name","Pat Cole's Local Bar & Snacks"],["Location","Sebrefo on the Afienya Road"],["Phone numbers","055 513 2497 · 020 313 2591"],["Payments accepted","Cash · Mobile Money"],["Prices and package sizes","Awaiting owner confirmation"]].map(x=><div><b>{x[0]}</b><span>{x[1]}</span></div>)}</div></>}
