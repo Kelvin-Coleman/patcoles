@@ -12,9 +12,11 @@ const productPhotos: Record<string,{src:string;credit:string;license:string;sour
 "Palm Wine (Nsa Fufuo)":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Palm_Wine_drink.jpg",credit:"Esthee2010",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Palm_Wine_drink.jpg"},
 "Asaana":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Asaana.jpg",credit:"Xibitgh",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Asaana.jpg"},
 "Sobolo (Bissap)":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/A_bottle_of_Sobolo.png",credit:"Umuhiera",license:"CC0 1.0",source:"https://commons.wikimedia.org/wiki/File:A_bottle_of_Sobolo.png"},
+"Solom":{src:"https://onlinelibrary.wiley.com/cms/asset/772b8d82-9654-4f96-9c97-ed90a0d73751/fsn32045-fig-0002-m.jpg",credit:"Kortei et al. (2021)",license:"CC BY 4.0",source:"https://doi.org/10.1002/fsn3.2045"},
 "Plantain chips":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Plantain_Chips_Ghana.jpg",credit:"Afimaame",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Plantain_Chips_Ghana.jpg"},
 "Atadwe":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ghana_Tiger_nuts_seller.jpg",credit:"Danieljatuat",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Ghana_Tiger_nuts_seller.jpg"},
 "Adaakwa":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Zowey.jpg",credit:"Jwale2",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Zowey.jpg"},
+"Adunle":{src:"https://upload.wikimedia.org/wikipedia/commons/8/8e/Astiphiphi.jpg",credit:"Amuzujoe",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Astiphiphi.jpg"},
 "Chips":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Pastries_%28chips%29.jpg",credit:"KISUMAR123",license:"CC0 1.0",source:"https://commons.wikimedia.org/wiki/File:Pastries_(chips).jpg"}
 };
 
