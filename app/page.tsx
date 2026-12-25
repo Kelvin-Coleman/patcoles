@@ -16,7 +16,7 @@ const productPhotos: Record<string,{src:string;credit:string;license:string;sour
 "Plantain chips":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Plantain_Chips_Ghana.jpg",credit:"Afimaame",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Plantain_Chips_Ghana.jpg"},
 "Atadwe":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ghana_Tiger_nuts_seller.jpg",credit:"Danieljatuat",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Ghana_Tiger_nuts_seller.jpg"},
 "Adaakwa":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Zowey.jpg",credit:"Jwale2",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Zowey.jpg"},
-"Adunle":{src:"https://upload.wikimedia.org/wikipedia/commons/8/8e/Astiphiphi.jpg",credit:"Amuzujoe",license:"CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Astiphiphi.jpg"},
+
 "Chips":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Pastries_%28chips%29.jpg",credit:"KISUMAR123",license:"CC0 1.0",source:"https://commons.wikimedia.org/wiki/File:Pastries_(chips).jpg"}
 };
 
