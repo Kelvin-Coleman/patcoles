@@ -1,0 +1,13 @@
+-- Pat Cole's Local Bar & Snacks business database.
+-- Additive schema for the dedicated Pat Cole's Neon project only.
+-- business_settings
+-- products
+-- customers
+-- orders
+-- order_items
+-- expenses
+-- inventory_items
+-- stock_movements
+-- events
+-- payment_records
+-- Tables and indexes were created directly in the production branch using IF NOT EXISTS.
