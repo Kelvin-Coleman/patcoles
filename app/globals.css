@@ -97,3 +97,18 @@ footer{background:linear-gradient(120deg,#2d1a16,#4a241a);padding-top:58px}
 .order-builder{padding:19px;border-radius:14px}.order-aside{padding:23px;border-radius:14px}
 .footer-main{gap:22px}.footer-bottom{font-size:8px}
 }
+
+
+/* Keep image attribution available without interrupting the menu browsing experience */
+details.photo-credits{display:block;margin-top:24px;padding:0;border:1px solid #ead8b8;border-radius:14px;background:#fffaf0;overflow:hidden}
+details.photo-credits>summary{cursor:pointer;list-style:none;padding:15px 18px;color:#87391f;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between}
+details.photo-credits>summary::-webkit-details-marker{display:none}
+details.photo-credits>summary:after{content:"+";font-size:18px;color:#c78325}
+details.photo-credits[open]>summary:after{content:"−"}
+.photo-credits-content{padding:0 18px 18px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.photo-credits-content>b{width:100%;font-size:9px;letter-spacing:1.5px;color:var(--wine)}
+.photo-credits-content p{width:100%;margin:0 0 5px;color:var(--muted);font-size:10px;line-height:1.6}
+.photo-credits-content a{font-size:9px;color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+.hero-photo-grid img{background:#ead8b7}
+.product-photo>img{object-position:center center}
+@media(max-width:650px){details.photo-credits>summary{padding:13px 14px}.photo-credits-content{padding:0 14px 14px}}
