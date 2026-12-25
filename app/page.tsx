@@ -1,0 +1,81 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ArrowRight, Check, ChevronDown, Clock3, MapPin, Menu, MessageCircle, Phone, ShoppingBag, Sparkles, X } from "lucide-react";
+
+const drinks = ["Lamugin", "Pito", "Palm Wine (Nsa Fufuo)", "Asaana", "Sobolo (Bissap)", "Solom"];
+const snacks = ["Plantain chips", "Atadwe", "Adaakwa", "Adunle", "Chips", "Other snacks"];
+const phone = "233555132497";
+
+export default function Home() {
+  const [cart, setCart] = useState<{name:string;qty:number}[]>([]);
+  const [delivery, setDelivery] = useState("Pickup / collection");
+  const [note, setNote] = useState("");
+  const [occasion, setOccasion] = useState("");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("Drinks");
+  const [sent, setSent] = useState(false);
+
+  const add = (name:string) => setCart(old => {
+    const found = old.find(x => x.name === name);
+    return found ? old.map(x => x.name === name ? {...x,qty:x.qty+1} : x) : [...old,{name,qty:1}];
+  });
+  const change = (name:string, qty:number) => setCart(old => qty < 1 ? old.filter(x=>x.name!==name) : old.map(x=>x.name===name?{...x,qty}:x));
+  const message = useMemo(() => {
+    const lines = cart.map(x => `• ${x.name} — quantity: ${x.qty}`).join("\n");
+    return `Hello Pat Cole's! I'd like to make an order.\n\n${lines || "Please help me with your menu."}\n\nOrder type: ${delivery}\nAdditional details: ${note || "None"}\n\nPlease confirm availability, sizes and prices. Thank you.`;
+  }, [cart,delivery,note]);
+  const items = activeTab === "Drinks" ? drinks : snacks;
+
+  return <main>
+    <div className="topline"><span>Fresh • Tasty • Authentic</span><span className="top-location"><MapPin size={13}/> Sebrefo, Afienya Road</span></div>
+    <header className="header">
+      <a className="brand" href="#home" aria-label="Pat Cole's home"><span className="brand-mark">PC</span><span><b>PAT COLE'S</b><small>LOCAL BAR & SNACKS</small></span></a>
+      <nav className={mobileOpen ? "nav open" : "nav"}>
+        <a href="#menu" onClick={()=>setMobileOpen(false)}>Our Menu</a><a href="#story" onClick={()=>setMobileOpen(false)}>Our Story</a><a href="#occasions" onClick={()=>setMobileOpen(false)}>For Occasions</a><a href="#contact" onClick={()=>setMobileOpen(false)}>Contact</a>
+      </nav>
+      <a className="header-order" href="#order"><ShoppingBag size={16}/> Order with us</a>
+      <button className="mobile-toggle" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen?<X/>:<Menu/>}</button>
+    </header>
+
+    <section className="hero" id="home">
+      <div className="hero-copy">
+        <div className="eyebrow"><span/> A TASTE OF HOME, MADE WITH CARE</div>
+        <h1>Traditional taste.<br/><em>Made with love.</em></h1>
+        <p>Enjoy the familiar goodness of Ghanaian local drinks and snacks, freshly prepared with care for everyday moments and special gatherings.</p>
+        <div className="hero-actions"><a className="btn-primary" href="#menu">Explore our menu <ArrowRight size={17}/></a><a className="btn-text" href="#occasions">Planning an event?</a></div>
+        <div className="hero-note"><span className="note-icon"><Sparkles size={16}/></span><span><b>Freshly prepared</b><small>Traditional favourites, made by us.</small></span></div>
+      </div>
+      <div className="hero-art" aria-label="Warm traditional Ghanaian food and drink inspired composition">
+        <div className="art-sun"/><div className="art-circle"><span className="art-label">LOCAL<br/>GOODNESS</span><span className="art-leaf">✳</span></div>
+        <div className="art-ribbon">FRESH • LOCAL • AUTHENTIC</div>
+        <div className="art-caption"><b>From our kitchen</b><span>to your table.</span></div>
+        <div className="art-grain"/>
+      </div>
+    </section>
+
+    <section className="trust-strip"><div><span>01</span><b>Made with care</b><small>Prepared by our family</small></div><div><span>02</span><b>Local favourites</b><small>Ghanaian drinks & snacks</small></div><div><span>03</span><b>Made for sharing</b><small>Everyday orders & events</small></div></section>
+
+    <section className="menu-section section" id="menu">
+      <div className="section-head"><div><div className="eyebrow">GOOD THINGS, THE LOCAL WAY</div><h2>Explore our <em>menu.</em></h2><p>Find your favourites. Ask us about available sizes and prices.</p></div><a className="under-link" href="#order">Make an order <ArrowRight size={16}/></a></div>
+      <div className="tabs"><button className={activeTab==="Drinks"?"selected":""} onClick={()=>setActiveTab("Drinks")}>Traditional drinks <span>06</span></button><button className={activeTab==="Snacks"?"selected":""} onClick={()=>setActiveTab("Snacks")}>Snacks & bites <span>06</span></button></div>
+      <div className="product-grid">{items.map((item,i)=><article className="product" key={item}><div className={`product-art art-${i+1} ${activeTab==="Snacks"?"snack-art":""}`}><span className="product-number">0{i+1}</span><span className="product-category">{activeTab==="Drinks"?"LOCAL DRINK":"LOCAL SNACK"}</span><div className="product-symbol">{activeTab==="Drinks"?["◒","◉","◕","◍","❋","◌"][i]:["✳","◈","✺","❋","◉","✳"][i]}</div></div><div className="product-info"><div><h3>{item}</h3><p>Freshly prepared • Price on request</p></div><button className="add-btn" onClick={()=>add(item)} aria-label={`Add ${item} to order`}>+</button></div></article>)}</div>
+      <p className="menu-footnote">Product photographs and confirmed sizes will be added with your mum's actual product references. We won't use misleading stock photos.</p>
+    </section>
+
+    <section className="story-section" id="story"><div className="story-art"><div className="story-seal">PAT<br/>COLE'S<br/><span>✳</span></div><div className="story-side">A LITTLE GHANAIAN TRADITION</div></div><div className="story-copy"><div className="eyebrow">A FAMILY TOUCH</div><h2>Good food brings<br/><em>people together.</em></h2><p>At Pat Cole's, we celebrate the drinks and snacks that make sharing moments special. Everything is prepared with care, rooted in the flavours we know and love.</p><p>Whether you're stopping by for a local favourite or planning refreshments for a gathering, we're happy to help.</p><a className="under-link" href="#contact">Come say hello <ArrowRight size={16}/></a></div></section>
+
+    <section className="occasion-section section" id="occasions"><div className="occasion-copy"><div className="eyebrow">FOR YOUR SPECIAL MOMENTS</div><h2>Make room for<br/><em>good company.</em></h2><p>Let us help with traditional drinks and snacks for your next gathering. Tell us what you're planning and we'll discuss the details with you.</p><a className="btn-light" href="#order">Ask about catering <ArrowRight size={17}/></a></div><div className="occasion-list"><div><span>01</span> Engagements & weddings <ArrowRight/></div><div><span>02</span> Birthdays & celebrations <ArrowRight/></div><div><span>03</span> Outdooring & family events <ArrowRight/></div><div><span>04</span> Funerals & fun fairs <ArrowRight/></div></div></section>
+
+    <section className="order-section section" id="order"><div className="section-head"><div><div className="eyebrow">LET'S GET YOUR ORDER STARTED</div><h2>Order the <em>good stuff.</em></h2><p>Add what you'd like and send your request to us on WhatsApp.</p></div><div className="order-bubble"><MessageCircle/> We’ll confirm prices & availability</div></div>
+      <div className="order-layout"><div className="order-builder"><div className="builder-title"><b>YOUR SELECTION</b><span>{cart.reduce((n,x)=>n+x.qty,0)} items</span></div>{cart.length===0?<div className="empty-cart"><ShoppingBag size={26}/><b>Your order is waiting</b><span>Add drinks or snacks from the menu above.</span><a href="#menu">Browse menu <ArrowRight size={14}/></a></div>:cart.map(x=><div className="cart-line" key={x.name}><span>{x.name}</span><div><button onClick={()=>change(x.name,x.qty-1)} aria-label="Decrease quantity">−</button><b>{x.qty}</b><button onClick={()=>change(x.name,x.qty+1)} aria-label="Increase quantity">+</button></div></div>)}
+      <label className="field-label">How would you like to receive it?</label><div className="choice-row"><button className={delivery==="Pickup / collection"?"chosen":""} onClick={()=>setDelivery("Pickup / collection")}>Pickup / collection</button><button className={delivery==="Delivery"?"chosen":""} onClick={()=>setDelivery("Delivery")}>Delivery</button></div>
+      <label className="field-label" htmlFor="order-note">Location or other details</label><textarea id="order-note" value={note} onChange={e=>setNote(e.target.value)} placeholder="Your location, preferred size, date or any other details..."/>
+      <a className={cart.length?"whatsapp-btn":"whatsapp-btn disabled"} href={cart.length?`https://wa.me/${phone}?text=${encodeURIComponent(message)}`:"#menu"} target="_blank" rel="noreferrer" onClick={()=>setSent(cart.length>0)}><MessageCircle size={18}/> Send order on WhatsApp <ArrowRight size={17}/></a><small className="payment-note">Cash and Mobile Money accepted. Payment details will be confirmed when your order is discussed.</small>
+      {sent&&<p className="sent-note"><Check size={14}/> WhatsApp should open with your order details ready to send.</p>}</div>
+      <aside className="order-aside"><span className="aside-kicker">NEED SOMETHING FOR AN EVENT?</span><h3>Let's plan<br/>something special.</h3><p>Tell us about your occasion, date and guest numbers. We'll get back to you with availability and a quotation.</p><label className="field-label" htmlFor="occasion">What are you planning?</label><select id="occasion" value={occasion} onChange={e=>setOccasion(e.target.value)}><option value="">Choose an occasion</option><option>Engagement / Wedding</option><option>Birthday</option><option>Outdooring</option><option>Funeral</option><option>Fun fair</option><option>Other</option></select><a className="aside-link" href={`https://wa.me/${phone}?text=${encodeURIComponent(`Hello Pat Cole's! I'd like to enquire about catering for: ${occasion || "an event"}. Please let me know what details you need for a quotation.`)}`} target="_blank" rel="noreferrer">Enquire about catering <ArrowRight size={16}/></a></aside></div>
+    </section>
+
+    <footer id="contact"><div className="footer-main"><div className="footer-brand"><a className="brand brand-light" href="#home"><span className="brand-mark">PC</span><span><b>PAT COLE'S</b><small>LOCAL BAR & SNACKS</small></span></a><p>Fresh • Tasty • Authentic<br/>Traditional food, local taste.</p></div><div><b className="footer-title">FIND US</b><p><MapPin size={15}/> Sebrefo on the Afienya Road</p><p><Clock3 size={15}/> Contact us for availability</p></div><div><b className="footer-title">GET IN TOUCH</b><a href="tel:+233555132497"><Phone size={15}/> 055 513 2497</a><a href="tel:+233203132591"><Phone size={15}/> 020 313 2591</a><a href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp us</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Pat Cole's Local Bar & Snacks</span><span>Made with care in Ghana <span className="heart">♥</span></span></div></footer>
+  </main>;
+}
