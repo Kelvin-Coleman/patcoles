@@ -25,7 +25,37 @@ export default function AdminPage(){
  {tab==="Overview"&&<><div className="pc-welcome"><div><small>YOUR BUSINESS AT A GLANCE</small><h1>Good day, Pat Cole's.</h1><p>Your business records, orders and stock in one place.</p></div>{btn("View orders",()=>setTab("Orders"))}</div><div className="pc-metrics">{[["Sales today",money(data?.totals?.sales_today),"Paid orders only"],["Orders to fulfil",String(data?.totals?.open_orders??"—"),"Not completed or cancelled"],["Expenses this month",money(expenses.filter(e=>new Date(e.expense_date).getMonth()===new Date().getMonth()).reduce((s,e)=>s+Number(e.amount),0)),"Recorded expenses"],["Stock to review",String(data?.totals?.low_stock??"—"),"At or below reorder level"]].map(x=><article><small>{x[0]}</small><strong>{x[1]}</strong><span>{x[2]}</span></article>)}</div><div className="pc-panels"><section className="pc-card"><h2>Recent orders</h2><p>Latest customer requests.</p><OrderList rows={orders.slice(0,5)} onStatus={updateOrder}/><button className="pc-link" onClick={()=>setTab("Orders")}>All orders →</button></section><section className="pc-card"><h2>Quick actions</h2><p>Common things to manage.</p>{[["Record an expense","Expenses",Wallet],["Update products","Products",Package],["Check inventory","Inventory",Boxes],["Plan an event","Events",CalendarDays]].map(([label,dest,I]:any)=><button className="pc-quick" onClick={()=>setTab(dest)}><I size={17}/><span>{label}</span> ↗</button>)}</section></div></>}
  {tab==="Orders"&&<>{heading("Orders","Real customer orders stored in your business database.")}<div className="pc-search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search order, customer or phone"/></div><div className="pc-card"><OrderList rows={filtered} onStatus={updateOrder}/></div></>}
  {tab==="Products"&&<>{heading("Products & menu","Menu items currently saved in the database.")}<div className="pc-products">{products.map(p=><article key={p.id}><i>{p.category==="drink"?"◉":"✳"}</i><span><b>{p.name}</b><small>{p.category==="drink"?"Traditional drink":"Snack & bite"}</small></span><em>{p.price==null?"Price not set":money(p.price)}</em></article>)}</div><p className="pc-hint">Prices and package sizes can be entered after the owner confirms them.</p></>}
- {tab==="Expenses"&&<>{heading("Expenses","Record and review real business costs.",btn(show?"Close":"Record expense",()=>setShow(!show)))}{show&&<div className="pc-card pc-form"><input value={description} onChange={e=>setDescription(e.target.value)} placeholder="What was the expense for?"/><input type="number" min="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Amount in GH₵"/><select value={category} onChange={e=>setCategory(e.target.value)}>{["ingredients","packaging","transport","utilities","labour","equipment","other"].map(x=><option value={x}>{x}</option>)}</select><select value={method} onChange={e=>setMethod(e.target.value)}><option value="cash">Cash</option><option value="mobile_money">Mobile Money</option><option value="other">Other</option></select><button className="pc-primary" disabled={busy} onClick={saveExpense}>Save expense</button></div>}<div className="pc-card">{expenses.length?expenses.map(e=><div className="pc-expense" key={e.id}><b>{e.description}</b> · {money(e.amount)} <small>{date(e.expense_date)} · {e.category}</small></div>):<Empty icon={Wallet} title="No expenses recorded" text="Record an expense when the business spends money. It will be saved for reporting."/></div></>}
+ {tab==="Expenses"&&(
+  <>
+   {heading("Expenses","Record and review real business costs.",btn(show?"Close":"Record expense",()=>setShow(!show)))}
+   {show&&(
+    <div className="pc-card pc-form">
+     <input value={description} onChange={e=>setDescription(e.target.value)} placeholder="What was the expense for?"/>
+     <input type="number" min="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Amount in GH₵"/>
+     <select value={category} onChange={e=>setCategory(e.target.value)}>
+      {["ingredients","packaging","transport","utilities","labour","equipment","other"].map(x=><option key={x} value={x}>{x}</option>)}
+     </select>
+     <select value={method} onChange={e=>setMethod(e.target.value)}>
+      <option value="cash">Cash</option><option value="mobile_money">Mobile Money</option><option value="other">Other</option>
+     </select>
+     <button className="pc-primary" disabled={busy} onClick={saveExpense}>Save expense</button>
+    </div>
+   )}
+   <div className="pc-card">
+    {expenses.length > 0 ? (
+     expenses.map(e=>(
+      <div className="pc-expense" key={e.id}>
+       <b>{e.description}</b> · {money(e.amount)}
+       <small>{date(e.expense_date)} · {e.category}</small>
+      </div>
+     ))
+    ) : (
+     <Empty icon={Wallet} title="No expenses recorded" text="Record an expense when the business spends money. It will be saved for reporting."/>
+    )}
+   </div>
+  </>
+ )}
+
  {tab==="Inventory"&&<>{heading("Inventory","Current stock balances and reorder levels.")}{inventory.length?<div className="pc-products">{inventory.map(i=><article key={i.id}><i>▦</i><span><b>{i.name}</b><small>Reorder at {i.reorder_level} {i.unit}</small></span><em>{i.quantity_on_hand} {i.unit}</em></article>)}</div>:<Empty icon={Boxes} title="No inventory items yet" text="Add ingredient, bottle, gallon and packaging records once the owner confirms the units and starting quantities."/>}</>}
  {tab==="Customers"&&<>{heading("Customer book","Contacts captured from saved orders.")}<div className="pc-card">{Array.from(new Map(orders.filter(o=>o.customer_phone||o.customer_name).map(o=>[o.customer_phone||o.customer_name,o])).values()).map((c:any)=><div className="pc-expense"><b>{c.customer_name||"Customer"}</b><small>{c.customer_phone||"No phone"} · Order #{c.order_number}</small></div>)}{!orders.length&&<Empty icon={Users} title="No customer records yet" text="Customer details will appear here as website orders are recorded."/></div></>}
  {tab==="Events"&&<>{heading("Catering & events","Event enquiries and bookings saved in the database.")}{events.length?<div className="pc-card">{events.map(e=><div className="pc-expense"><b>{e.occasion}</b><small>{e.contact_name||"Contact pending"} · {e.contact_phone||"No phone"} · {date(e.event_date)} · {e.status}</small></div>)}</div>:<Empty icon={CalendarDays} title="No event enquiries yet" text="Catering enquiries will appear here when customers submit them."/>}</>}
